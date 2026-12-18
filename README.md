@@ -1,2 +1,2 @@
-# jscommander-landing
-JSCommander autonomous job search commander landing page by EU Engineers
+# JSCommander Landing
+Autonomous job search commander by EU Engineers. Static site, Vercel auto-deploy on push to main.
