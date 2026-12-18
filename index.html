@@ -24,7 +24,7 @@ body{background:var(--black);color:var(--white);font-family:"Barlow",system-ui,s
 a{color:inherit}
 img{max-width:100%}
 ::selection{background:var(--orange);color:#fff}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin-inline:auto}
 .display{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.01em}
 .cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .orange{color:var(--orange)} .lime{color:var(--lime)} .muted{color:var(--muted)}
@@ -363,6 +363,44 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);fon
 .chapters button b{color:var(--amber);font-variant-numeric:tabular-nums;margin-right:7px}
 .film-cap{text-align:center;color:var(--dim);font-size:13.5px;font-weight:600;margin-top:12px}
 @media(max-width:640px){.film-badge{display:none}.sound-btn{font-size:13.5px;padding:10px 15px}}
+
+/* ===== CINEMATIC COMMERCIAL HERO ===== */
+.hero-cine{position:relative;min-height:min(94svh,980px);display:flex;align-items:flex-end;overflow:hidden;background:#000;isolation:isolate}
+.hero-cine .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero-cine::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.78) 42%,rgba(5,5,6,.18) 72%,rgba(5,5,6,.45) 100%),linear-gradient(0deg,rgba(5,5,6,.96) 0%,transparent 42%),linear-gradient(180deg,rgba(5,5,6,.55),transparent 30%)}
+.hero-cine::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 480px at 12% 88%,rgba(255,92,0,.34),transparent 62%);mix-blend-mode:screen;pointer-events:none}
+.hero-cine .wrap{position:relative;min-width:0;padding:36px 0 84px;width:calc(100% - 40px);max-width:1240px}
+.hero-kicker{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:10px;background:rgba(0,0,0,.62);border:1px solid rgba(255,179,0,.7);color:#ffe1a8;border-radius:999px;padding:9px 16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;backdrop-filter:blur(8px)}
+.hero-kicker i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(198,241,53,.7);animation:livePulse 1.8s infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 10px rgba(198,241,53,0)}100%{box-shadow:0 0 0 0 rgba(198,241,53,0)}}
+.hero-cine h1{font-size:clamp(54px,7.8vw,110px);line-height:.9;margin:24px 0 0;max-width:9.5ch;text-shadow:0 18px 60px rgba(0,0,0,.8)}
+.hero-cine h1 .stroke{color:transparent;-webkit-text-stroke:2.5px #fff}
+.hero-cine .hero-sub{font-size:clamp(18px,2.2vw,23px);max-width:54ch;color:#f0ede4;text-shadow:0 4px 24px rgba(0,0,0,.9);margin-top:22px;font-weight:600}
+.hero-count{display:inline-flex;align-items:center;gap:14px;margin-top:26px;background:linear-gradient(90deg,rgba(255,92,0,.95),rgba(255,138,0,.92));color:#160a00;border-radius:16px;padding:13px 20px;font-weight:800;box-shadow:0 18px 44px rgba(255,92,0,.45)}
+.hero-count .lbl{text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;line-height:1.25}
+.hero-count .timer{font-family:"Anton";font-size:clamp(26px,4vw,40px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-cine .cta-row{margin-top:28px}
+.hero-cine .btn{font-size:19px;padding:19px 32px;border-radius:16px}
+.hero-cine .btn-primary{animation:ctaGlow 2.4s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{box-shadow:0 14px 34px rgba(255,92,0,.4)}50%{box-shadow:0 18px 54px rgba(255,92,0,.75)}}
+.hero-cine .btn-ghost{background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.4)}
+.hero-cine .trust{color:#e8e5dc;text-shadow:0 2px 12px #000}
+.float-cards{position:absolute;right:max(24px,4vw);top:110px;display:grid;gap:14px;z-index:2;width:262px}
+.float-card{background:rgba(14,15,18,.78);border:1px solid rgba(255,179,0,.5);border-radius:18px;padding:16px 18px;backdrop-filter:blur(12px);box-shadow:0 30px 70px rgba(0,0,0,.6);animation:cardFloat 5.5s ease-in-out infinite}
+.float-card:nth-child(2){animation-delay:1.2s;margin-left:34px;border-color:rgba(198,241,53,.55)}
+.float-card:nth-child(3){animation-delay:2.3s;border-color:rgba(37,211,102,.55)}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
+.float-card .fc-k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.float-card .fc-v{font-family:"Anton";font-size:38px;line-height:1.05;margin-top:4px}
+.float-card .fc-s{color:#d8d5cd;font-size:14px;font-weight:600;line-height:1.35}
+.float-card .fitbar{height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:10px;overflow:hidden}
+.float-card .fitbar i{display:block;height:100%;width:96%;background:linear-gradient(90deg,var(--orange),var(--lime));border-radius:99px;animation:fitGrow 2.2s ease both}
+@keyframes fitGrow{from{width:0}to{width:96%}}
+.hero-filmbar{position:absolute;right:max(24px,4vw);bottom:26px;z-index:4;display:flex;gap:10px;align-items:center}
+.hero-filmbar .film-badge{position:static}
+@media(max-width:1080px){.float-cards{display:none}}
+@media(max-width:640px){.hero-cine{min-height:0}.hero-cine .wrap{padding:34px 0 96px}.hero-cine h1{font-size:clamp(52px,15.5vw,76px)}.hero-kicker{font-size:11.5px;letter-spacing:.08em;line-height:1.5}.top-cta{font-size:13px!important;padding:9px 10px!important}.hero-count{flex-wrap:wrap}.hero-filmbar{right:16px;bottom:18px}.hero-cine .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.float-card,.hero-cine .btn-primary,.hero-kicker i,.float-card .fitbar i{animation:none}}
 </style>
 </head>
 <body>
@@ -388,61 +426,34 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);fon
 <main id="top">
 
 <!-- HERO -->
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="badge"><i></i> USA + EU · With or without visa sponsorship</span>
-      <h1 class="display">Stop losing jobs <span class="stroke">in your</span> <span class="orange">inbox.</span></h1>
-      <p class="hero-sub">Your job hunt isn't weak. It's <strong>unorganised</strong>. JSCommander is <strong>completely set up on your WhatsApp</strong> and runs a <strong>fully automated dashboard, private to you</strong> — hunting across <strong>10,000+ USA &amp; EU companies</strong>, tailoring your resume for every job and <strong>auto-applying</strong> while you live your life.</p>
-      <div class="hero-chips"><span><svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Set up on your WhatsApp</span><span><svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/></svg>10K+ USA &amp; EU companies</span><span><svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Auto-tailor + auto-apply</span><span><svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>CV fit score per job</span></div>
-      <div class="price-flash">
-        <span class="from">From</span><span class="amt">€5.99</span>
-        <span class="note">one-time · no subscription<br>€11.99 with live 1:1 setup</span>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://euengineers.gumroad.com/l/jscommander-1-1-live-setup" target="_blank" rel="noopener">
-          <span class="btn-main">Get 1:1 Live Setup — €11.99<small>We set up your board with you, live</small></span>
-        </a>
-        <a class="btn btn-ghost" href="https://euengineers.gumroad.com/l/jscommander-self-setup" target="_blank" rel="noopener">Self-setup — €5.99</a>
-        <button class="btn btn-ghost" type="button" id="watchBtn">▶&nbsp; Watch the 30-second film</button>
-      </div>
-      <div class="trust">
-        <span><b>✓</b> 30-day money-back</span>
-        <span><b>✓</b> One-time payment</span>
-        <span><b>✓</b> Private to you</span>
-        <span><b>✓</b> USA &amp; EU, sponsorship or not</span>
-      </div>
+<div class="hero-cine" id="watch">
+  <video class="bg-video" id="filmVideo" autoplay muted loop playsinline preload="auto" poster="poster.jpg"
+         aria-label="JSCommander commercial film, 26 seconds: WhatsApp setup, private automated dashboard, 10,000 plus USA and EU companies, CV fit score, auto-tailored resume, auto-apply, alerts, reminders, recruiter intel, interview prep, USA and EU jobs with or without visa sponsorship, 11.99 euro with live 1:1 setup or 5.99 euro self-setup.">
+    <source src="assets/jscommander-film.mp4" type="video/mp4">
+  </video>
+  <div class="float-cards" aria-hidden="true">
+    <div class="float-card"><div class="fc-k">CV fit score</div><div class="fc-v">96% FIT</div><div class="fc-s">Payments Co · Engineering Lead · €115k</div><div class="fitbar"><i></i></div></div>
+    <div class="float-card"><div class="fc-k">Interview locked</div><div class="fc-v">THU 12:00</div><div class="fc-s">Prep pack ready · recruiter intel saved</div></div>
+    <div class="float-card"><div class="fc-k">WhatsApp alert</div><div class="fc-s"><b style="color:#7ee2a8">JSCommander:</b> 3 new 90%+ matches. Tailored resumes sent. You just show up.</div></div>
+  </div>
+  <div class="wrap">
+    <span class="hero-kicker"><i></i> Autonomous job search commander · USA + EU · Visa sponsorship or not</span>
+    <h1 class="display">Stop losing jobs <span class="stroke">in your</span> <span class="orange">inbox.</span></h1>
+    <p class="hero-sub">Completely set up on your <strong>WhatsApp</strong>. A <strong>fully automated dashboard, private to you</strong>, hunting <strong>10,000+ USA &amp; EU companies</strong> — tailoring your resume for every job, auto-applying, scoring your CV fit and prepping you for interviews. <strong>While you live your life.</strong></p>
+    <div class="hero-chips"><span>Set up on your WhatsApp</span><span>10K+ USA &amp; EU companies</span><span>Auto-tailor + auto-apply</span><span>CV fit score per job</span><span>Alerts · Reminders · Interview prep</span></div>
+    <div class="hero-count"><span class="lbl">Year-End Sale<br>ends 31 Dec</span><span class="timer" data-countdown>—</span><span class="lbl">Launch pricing<br>one-time payment</span></div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://euengineers.gumroad.com/l/jscommander-1-1-live-setup" target="_blank" rel="noopener"><span class="btn-main">Get 1:1 Live Setup — €11.99<small>Book + live setup + calendar scheduling</small></span></a>
+      <a class="btn btn-ghost" href="https://euengineers.gumroad.com/l/jscommander-self-setup" target="_blank" rel="noopener">Self-setup — €5.99</a>
     </div>
-
-    <div class="video-sec" id="watch">
-      <p class="kick" style="color:var(--orange);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;text-align:center">The JSCommander commercial · 30 seconds</p>
-      <h2 class="display" style="text-align:center;margin-inline:auto">Watch it <span class="orange">command your job hunt</span></h2>
-      <p class="vsub" style="text-align:center;margin-inline:auto">WhatsApp setup, private automated dashboard, 10,000+ USA &amp; EU companies, CV fit scores, auto-tailored resumes, auto-apply, alerts, reminders, recruiter intel and interview prep — the whole system in one cinematic film, narrated in English.</p>
-      <div class="film">
-        <div class="film-frame">
-          <span class="film-badge">▶ The film · 0:30</span>
-          <button class="sound-btn" type="button" id="soundBtn" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
-            <span id="soundLabel">Tap for sound</span>
-          </button>
-          <video id="filmVideo" controls muted loop playsinline preload="metadata"
-                 poster="poster.jpg"
-                 aria-label="JSCommander commercial film, 30 seconds: WhatsApp setup, private automated dashboard, 10,000 plus USA and EU companies, CV fit score, auto-tailored resume, auto-apply, alerts, reminders, recruiter intel, interview prep, USA and EU jobs with or without visa sponsorship, 11.99 euro with live 1:1 setup or 5.99 euro self-setup.">
-            <source src="assets/jscommander-film.mp4" type="video/mp4">
-            Your browser does not support HTML video. JSCommander: set up on your WhatsApp, private automated dashboard, 10,000+ USA &amp; EU companies, auto-tailored resume and auto-apply per job, CV fit score, deep industry insights, alerts, reminders and interview prep — €11.99 with live 1:1 setup, €5.99 self-setup.
-          </video>
-        </div>
-        <div class="chapters" role="group" aria-label="Jump to a part of the film">
-          <button type="button" data-seek="0"><b>0:00</b>The problem</button>
-          <button type="button" data-seek="2.9"><b>0:03</b>WhatsApp + dashboard</button>
-          <button type="button" data-seek="8.5"><b>0:08</b>10,000+ companies</button>
-          <button type="button" data-seek="12.7"><b>0:13</b>Fit score + auto-apply</button>
-          <button type="button" data-seek="17.5"><b>0:17</b>Alerts, prep &amp; insights</button>
-          <button type="button" data-seek="22.9"><b>0:23</b>Pricing</button>
-        </div>
-        <p class="film-cap">Captions burned in — plays muted until you tap for sound. Dashboard in the film uses sample jobs.</p>
-      </div>
-    </div>
+    <div class="trust"><span><b>✓</b> 30-day money-back</span><span><b>✓</b> One-time payment</span><span><b>✓</b> Private to you</span><span><b>✓</b> USA &amp; EU, sponsorship or not</span></div>
+  </div>
+  <div class="hero-filmbar">
+    <span class="film-badge">▶ The film · 0:26</span>
+    <button class="sound-btn" type="button" id="soundBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+      <span id="soundLabel">Tap for sound</span>
+    </button>
   </div>
 </div>
 
@@ -893,7 +904,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);fon
     film.addEventListener('volumechange',syncSound);
     if(watchBtn){
       watchBtn.addEventListener('click',function(){
-        document.getElementById('watch').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+        window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
         film.currentTime=0; playWithSound();
       });
     }

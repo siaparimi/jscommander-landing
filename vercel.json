@@ -1,1 +1,1 @@
-{"cleanUrls":true}
+{"cleanUrls":true,"buildCommand":"node scripts/assemble.mjs","framework":null,"outputDirectory":"dist"}
